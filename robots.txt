@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /ferramentas/
-Sitemap: https://www.pmremodelacoes.pt/sitemap.xml
+Sitemap: https://pmremodelacoes.pt/sitemap.xml
