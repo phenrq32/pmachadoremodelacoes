@@ -2,7 +2,7 @@
 // Uso: node ferramentas/gerar.mjs
 import fs from "fs"; import path from "path"; import vm from "vm"; import { fileURLToPath } from "url";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const URL = "https://pmremodelacoes.pt";
+const URL = "https://www.pmremodelacoes.pt";
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(RAIZ, "servicos.js"), "utf8"), ctx);
 const SERV = ctx.window.PM_SERVICOS;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
