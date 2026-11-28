@@ -86,8 +86,16 @@
   /* ---------- Galeria (lightbox) ---------- */
   const lb = $(".lb"), itens = $$(".gal a");
   let li = 0;
-  const abrir = i => { li = (i + itens.length) % itens.length; const a = itens[li]; $("img", lb).src = a.href; $("img", lb).alt = $("img", a).alt; $("p", lb).textContent = a.dataset.cap || ""; lb.classList.add("open"); };
-  itens.forEach((a, i) => a.addEventListener("click", e => { e.preventDefault(); abrir(i); }));
+  let vis = itens;
+  const abrir = i => { li = (i + vis.length) % vis.length; const a = vis[li]; $("img", lb).src = a.href; $("img", lb).alt = $("img", a).alt; $("p", lb).textContent = a.dataset.cap || ""; lb.classList.add("open"); };
+  itens.forEach(a => a.addEventListener("click", e => { e.preventDefault(); vis = $$("a", a.parentElement).filter(x => !x.classList.contains("esc")); abrir(vis.indexOf(a)); }));
+
+  /* ---------- Obras: filtros e antes/depois ---------- */
+  $$(".filtros button").forEach(b => b.addEventListener("click", () => {
+    $$(".filtros button").forEach(x => x.classList.toggle("on", x === b));
+    $$(".gal.obras a").forEach(a => a.classList.toggle("esc", b.dataset.f !== "*" && a.dataset.cat !== b.dataset.f));
+  }));
+  $$(".ad-box").forEach(bx => { const r = $("input", bx); r.addEventListener("input", () => bx.style.setProperty("--p", r.value + "%")); });
   lb?.addEventListener("click", e => { if (e.target.closest(".pv")) abrir(li - 1); else if (e.target.closest(".nx")) abrir(li + 1); else if (e.target === lb || e.target.closest(".x")) lb.classList.remove("open"); });
   addEventListener("keydown", e => { if (!lb?.classList.contains("open")) return; if (e.key === "Escape") lb.classList.remove("open"); if (e.key === "ArrowRight") abrir(li + 1); if (e.key === "ArrowLeft") abrir(li - 1); });
 
