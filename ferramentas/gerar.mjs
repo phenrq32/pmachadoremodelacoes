@@ -238,7 +238,7 @@ for (const s of SERV) {
     ["Porque não mostram os preços?", "Porque um hotel com 80 quartos e uma loja de 40 m² não têm o mesmo custo. Depois da visita de diagnóstico, recebe uma proposta escrita com a mensalidade exata, sem surpresas."],
     ["A visita de diagnóstico tem custo?", "Não. A visita e a proposta são gratuitas e sem compromisso."],
     ["E se quiser cancelar antes do fim do contrato?", "Não há multa fixa. Fazemos o acerto descrito nas condições: só paga a diferença se recebeu em trabalhos mais do que pagou em mensalidades."],
-    ["Sou senhorio e só tenho uma casa arrendada. Faz sentido?", "Sim. O plano Essencial foi pensado para isso: visitas preventivas, resposta às avarias que o inquilino comunicar e relatório do estado da casa. Evita reparações caras feitas à pressa e mostra ao inquilino que a casa é bem cuidada."],
+    ["Sou senhorio e só tenho uma casa arrendada. Faz sentido?", "Sim. O plano Prime foi pensado para isso: visitas preventivas, resposta às avarias que o inquilino comunicar e relatório do estado da casa. Evita reparações caras feitas à pressa e mostra ao inquilino que a casa é bem cuidada."],
     ["Em que zonas fazem manutenção?", `Em ${ZONAS.join(", ")}.`]
   ];
   const ld = { "@context": "https://schema.org", "@graph": [
@@ -319,7 +319,7 @@ for (const s of SERV) {
     <div class="senh">
       <div class="rv"><h3>O inquilino fala connosco</h3><p>As avarias são comunicadas diretamente à nossa equipa. Recebe aviso do que foi pedido e do que foi feito.</p></div>
       <div class="rv"><h3>Aprova os custos</h3><p>O que cabe nas horas do plano é resolvido logo. O que custa mais só avança com a sua aprovação.</p></div>
-      <div class="rv"><h3>Estado da casa com fotografias</h3><p>Vistoria à entrada e à saída do inquilino, com relatório e fotografias, a partir do plano Profissional.</p></div>
+      <div class="rv"><h3>Estado da casa com fotografias</h3><p>Vistoria à entrada e à saída do inquilino, com relatório e fotografias, a partir do plano Elite.</p></div>
       <div class="rv"><h3>Pronta entre inquilinos</h3><p>Pintura, reparações e limpeza de obra entre contratos, com o desconto do plano, para a casa não ficar parada.</p></div>
     </div>
   </div>

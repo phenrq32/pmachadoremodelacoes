@@ -15,8 +15,8 @@ export const REGRAS = {
 
 export const PLANOS = [
   {
-    id: "essencial",
-    nome: "Essencial",
+    id: "prime",
+    nome: "Prime",
     para: "Senhorios com 1 ou 2 casas, escritórios e lojas",
     resumo: "Prevenção regular das instalações de água e eletricidade, para evitar avarias antes de acontecerem.",
     visitas: "1 visita preventiva por trimestre",
@@ -31,18 +31,18 @@ export const PLANOS = [
     ]
   },
   {
-    id: "profissional",
-    nome: "Profissional",
+    id: "elite",
+    nome: "Elite",
     para: "Senhorios com várias casas, alojamento local, restaurantes e clínicas",
     resumo: "Para quem tem vários imóveis ou espaços com muito uso, onde a imagem e o funcionamento não podem falhar.",
     visitas: "1 visita preventiva por mês",
     resposta: "Avarias: deslocação até 1 dia útil",
     destaque: true,
     inclui: [
-      "Tudo o que inclui o plano Essencial",
+      "Tudo o que inclui o plano Prime",
       "Retoques de pintura interior em paredes, tetos e portas",
       "Reparação de pladur, juntas, silicones e pequenas zonas de pavimento",
-      "Mais horas mensais incluídas do que no Essencial",
+      "Mais horas mensais incluídas do que no Prime",
       "Relatório mensal com fotografias",
       "Vistoria com fotografias à entrada e à saída de cada inquilino",
       "Preparação da casa entre inquilinos com o desconto do plano",
@@ -50,14 +50,14 @@ export const PLANOS = [
     ]
   },
   {
-    id: "integral",
-    nome: "Integral",
+    id: "signature",
+    nome: "Signature",
     para: "Hotéis, condomínios, gestores de imóveis e empresas com vários espaços",
     resumo: "Manutenção completa, com um técnico responsável fixo e um plano anual para o edifício.",
     visitas: "Visitas quinzenais ou calendário à medida",
     resposta: "Urgências: deslocação no próprio dia útil",
     inclui: [
-      "Tudo o que inclui o plano Profissional",
+      "Tudo o que inclui o plano Elite",
       "Zonas comuns, quartos, corredores e espaços técnicos",
       "Inspeção de fachadas e pintura exterior pontual",
       "Técnico responsável fixo, que conhece o edifício",
