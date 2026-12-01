@@ -2,6 +2,9 @@
 // Todas as regras do contrato estão aqui, num só sítio, para serem fáceis de rever e alterar.
 // Não há preços na página: cada cliente recebe uma proposta escrita depois da visita de diagnóstico.
 
+/* Enquanto for false, a página mostra os planos como "em breve" e não aceita pedidos de proposta. */
+export const DISPONIVEL = false;
+
 /* Números das regras (mudar aqui atualiza o texto da página inteira) */
 export const REGRAS = {
   carenciaDias: 30,

@@ -1,7 +1,7 @@
 // Gera index.html, páginas de serviço (servicos/*.html), sitemap.xml e robots.txt
 // Uso: node ferramentas/gerar.mjs
 import fs from "fs"; import path from "path"; import vm from "vm"; import { fileURLToPath } from "url";
-import { PLANOS, PASSOS, CONDICOES, TIPOS, REGRAS } from "./planos.mjs";
+import { PLANOS, PASSOS, CONDICOES, TIPOS, REGRAS, DISPONIVEL } from "./planos.mjs";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const URL = "https://pmremodelacoes.pt";
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(RAIZ, "servicos.js"), "utf8"), ctx);
@@ -254,7 +254,7 @@ for (const s of SERV) {
       <ul class="plano-meta"><li>${esc(p.visitas)}</li><li>${esc(p.resposta)}</li><li>Urgências: deslocação no próprio dia útil</li></ul>
       <ul class="plano-inc">${p.inclui.map(i => `<li>${svgCheck}<span>${esc(i)}</span></li>`).join("")}</ul>
       <p class="plano-preco">Mensalidade definida na proposta</p>
-      <a class="btn${p.destaque ? " gold" : ""}" href="#proposta" data-plano="${esc(p.nome)}">Pedir proposta ${arrow}</a>
+      ${DISPONIVEL ? `<a class="btn${p.destaque ? " gold" : ""}" href="#proposta" data-plano="${esc(p.nome)}">Pedir proposta ${arrow}</a>` : '<p class="plano-breve">Disponível em breve</p>'}
     </article>`).join("\n    ");
   const passos = PASSOS.map(([t, d]) => `<li><div><b>${esc(t)}</b><p>${esc(d)}</p></div></li>`).join("");
   const html = `<!doctype html>
@@ -285,10 +285,11 @@ for (const s of SERV) {
   <div class="bg"><img src="img/obra-wc.jpg" alt="" width="1200" height="900"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Caminho"><a href="index.html">Início</a> / Planos de manutenção</nav>
-    <span class="eyebrow">Planos mensais · Lisboa e Margem Sul</span>
+    <span class="eyebrow">${DISPONIVEL ? "" : "Em breve · "}Planos mensais · Lisboa e Margem Sul</span>
     <h1 style="margin-top:18px">Manutenção para senhorios, empresas e hotéis</h1>
     <p class="lead">Para quem tem casas arrendadas, negócios ou edifícios para manter. Uma equipa que conhece o seu imóvel, visitas preventivas marcadas e um prazo garantido de resposta quando algo avaria. Três planos, do mais básico ao mais completo, com regras claras para os dois lados.</p>
-    <div class="hero-ctas"><a class="btn gold" href="#proposta">Pedir proposta grátis ${arrow}</a><a class="btn ghost" href="#condicoes">Ler as condições</a></div>
+    ${DISPONIVEL ? "" : '<p class="breve-aviso">Os planos de manutenção ainda não estão disponíveis. Esta página mostra como vão funcionar.</p>'}
+    <div class="hero-ctas">${DISPONIVEL ? `<a class="btn gold" href="#proposta">Pedir proposta grátis ${arrow}</a>` : `<a class="btn gold" href="#planos">Conhecer os planos ${arrow}</a>`}<a class="btn ghost" href="#condicoes">Ler as condições</a></div>
   </div>
 </section>
 <section id="planos">
@@ -336,7 +337,7 @@ for (const s of SERV) {
     <div class="faq">${faqHTML(FAQ_M)}</div>
   </div>
 </section>
-<section id="proposta">
+${DISPONIVEL ? `<section id="proposta">
   <div class="wrap contact">
     <div>
       <span class="eyebrow">Proposta</span>
@@ -360,10 +361,18 @@ for (const s of SERV) {
       <p class="wz-err" role="alert"></p>
     </form>
   </div>
-</section>
+</section>` : `<section id="proposta">
+  <div class="wrap breve">
+    <span class="eyebrow">Em breve</span>
+    <h2>Os planos de manutenção chegam em breve.</h2>
+    <p>Ainda não estamos a aceitar pedidos de proposta para os planos. Quando estiverem disponíveis, esta página passa a ter o pedido de proposta.</p>
+    <p>Para obras e remodelações, o pedido de orçamento continua disponível.</p>
+    <a class="btn ghost" href="index.html#contacto" style="color:var(--ink)">Pedir orçamento de obra</a>
+  </div>
+</section>`}
 </main>
 <footer>${rod(rel)}</footer>
-<a class="wa" href="https://wa.me/351935624419?text=${encodeURIComponent("Olá! Gostaria de uma proposta de plano de manutenção.")}" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3"/></svg></a>
+<a class="wa" href="https://wa.me/351935624419?text=${encodeURIComponent(DISPONIVEL ? "Olá! Gostaria de uma proposta de plano de manutenção." : "Olá! Gostaria de pedir um orçamento.")}" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3"/></svg></a>
 <nav class="mbar" aria-label="Contacto rápido"><a href="tel:+351935624419">Ligar</a><a href="https://wa.me/351935624419" target="_blank" rel="noopener">WhatsApp</a></nav>
 <script src="site.js" defer></script>
 </body>
