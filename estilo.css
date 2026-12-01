@@ -481,4 +481,4 @@ footer .slogan{font-family:var(--serif);font-style:italic;font-size:22px;color:v
 @media (max-width:560px){.plano,.proposta{padding:28px 22px}.proposta .fields,.proposta .opts{grid-template-columns:1fr}}
 /* menu com 8 entradas: compactar em ecrãs médios antes do menu móvel */
 @media (min-width:861px) and (max-width:1280px){.menu{gap:18px}.menu a{font-size:13px}.menu .btn{padding:11px 16px;font-size:12.5px}}
-@media (min-width:861px) and (max-width:1000px){header.top .logo-text{display:none}}
+@media (min-width:861px) and (max-width:1060px){header.top .logo-text{display:none}}
