@@ -1,6 +1,6 @@
 /* Paulo Machado Remodelações — estilos partilhados */
 :root{
-  --bg:#faf8f5;--bg2:#f1ede6;--bg3:#e8e2d8;--ink:#141414;--ink2:#58534b;--ink3:#8a8378;--line:#e2dbcf;
+  --bg:#faf8f5;--bg2:#f1ede6;--bg3:#e8e2d8;--ink:#141414;--ink2:#58534b;--ink3:#6f695f;--line:#e2dbcf;
   --acc:#8a7350;--acc-d:#6f5b3c;--acc-l:#c9b48d;--dark:#121211;--dark2:#1c1b19;--on-dark:#f6f2eb;--on-dark2:#b9b1a4;
   --r:4px;--max:1240px;--serif:'Cormorant Garamond',Georgia,serif;--sans:Montserrat,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -14,7 +14,7 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc-d)}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
 .skip{position:absolute;left:-999px;top:8px;background:var(--dark);color:#fff;padding:10px 16px;z-index:100}
 .skip:focus{left:8px}
@@ -168,7 +168,7 @@ section{padding:128px 0}
 .svc-tabs .tm{font-size:11.5px;color:var(--ink3);white-space:nowrap}
 .svc-tabs button:hover{padding-left:10px}
 .svc-tabs button[aria-selected="true"]{color:var(--acc)}
-.svc-tabs button[aria-selected="true"] .num{color:var(--acc)}
+.svc-tabs button[aria-selected="true"] .num{color:var(--acc-d)}
 .svc-panel{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;animation:fade .5s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
 .svc-img{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--dark)}

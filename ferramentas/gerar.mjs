@@ -148,7 +148,7 @@ fs.writeFileSync(path.join(RAIZ, "index.html"), idx);
 
 /* ---------- páginas de serviço ---------- */
 const cab = (rel) => idx.split("<header")[1].split("</header>")[0]
-  .replace(/href="#(servicos|processo|inspiracao|sobre|contacto|inicio)"/g, (m, a) => `href="${rel}index.html#${a}"`)
+  .replace(/href="#(\w+)"/g, (m, a) => `href="${rel}index.html#${a}"`)
   .replace(/href="(showroom|manutencao)\.html"/g, `href="${rel}$1.html"`).replace(/src="img\//g, `src="${rel}img/`).replace('class="top hide"', 'class="top light"');
 const rod = (rel) => idx.split("<footer>")[1].split("</footer>")[0]
   .replace(/href="#(\w+)"/g, (m, a) => `href="${rel}index.html#${a}"`).replace(/href="(showroom\.html|manutencao\.html|servicos\/)/g, `href="${rel}$1`).replace(/src="img\//g, `src="${rel}img/`);
@@ -282,7 +282,7 @@ for (const s of SERV) {
 <header${cab(rel)}</header>
 <main id="conteudo">
 <section class="page-hero">
-  <div class="bg"><img src="img/obra-wc.jpg" alt="" width="1200" height="900"></div>
+  <div class="bg"><img src="img/obra-wc.jpg" alt="" width="1400" height="1866"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Caminho"><a href="index.html">Início</a> / Planos de manutenção</nav>
     <span class="eyebrow">${DISPONIVEL ? "" : "Em breve · "}Planos mensais · Lisboa e Margem Sul</span>
@@ -381,8 +381,46 @@ ${DISPONIVEL ? `<section id="proposta">
   fs.writeFileSync(path.join(RAIZ, "manutencao.html"), html);
 }
 
+/* ---------- página 404 (o GitHub Pages serve-a em qualquer endereço que não exista) ---------- */
+{
+  const rel = "/";
+  const html = `<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página não encontrada | Paulo Machado Remodelações</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/icone.png">
+<meta name="theme-color" content="#121211">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header${cab(rel)}</header>
+<main id="conteudo">
+<section class="page-hero">
+  <div class="bg"><img src="/img/hero.jpg" alt="" width="1400" height="933"></div>
+  <div class="wrap">
+    <span class="eyebrow">Erro 404</span>
+    <h1 style="margin-top:18px">Esta página não existe.</h1>
+    <p class="lead">O endereço pode estar incompleto ou a página pode ter mudado de sítio. Continue a partir da página inicial ou veja os nossos serviços.</p>
+    <div class="hero-ctas"><a class="btn gold" href="/">Ir para o início ${arrow}</a><a class="btn ghost" href="/index.html#servicos">Ver serviços</a></div>
+  </div>
+</section>
+</main>
+<footer>${rod(rel)}</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(RAIZ, "404.html"), html);
+}
+
 /* ---------- sitemap e robots ---------- */
 const urls = [["/", "1.0"], ["/showroom.html", "0.8"], ["/manutencao.html", "0.9"], ...SERV.map(s => [`/servicos/${s.id}.html`, "0.9"])];
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `<url><loc>${URL}${u}</loc><lastmod>${HOJE}</lastmod><priority>${p}</priority></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /ferramentas/\nSitemap: ${URL}/sitemap.xml\n`);
-console.log("gerado:", 2 + SERV.length, "páginas");
+console.log("gerado:", 3 + SERV.length, "páginas");
