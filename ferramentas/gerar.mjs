@@ -1,6 +1,7 @@
 // Gera index.html, páginas de serviço (servicos/*.html), sitemap.xml e robots.txt
 // Uso: node ferramentas/gerar.mjs
 import fs from "fs"; import path from "path"; import vm from "vm"; import { fileURLToPath } from "url";
+import { PLANOS, PASSOS, CONDICOES, TIPOS, REGRAS } from "./planos.mjs";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const URL = "https://pmremodelacoes.pt";
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(RAIZ, "servicos.js"), "utf8"), ctx);
@@ -148,9 +149,9 @@ fs.writeFileSync(path.join(RAIZ, "index.html"), idx);
 /* ---------- páginas de serviço ---------- */
 const cab = (rel) => idx.split("<header")[1].split("</header>")[0]
   .replace(/href="#(servicos|processo|inspiracao|sobre|contacto|inicio)"/g, (m, a) => `href="${rel}index.html#${a}"`)
-  .replace(/href="showroom\.html"/g, `href="${rel}showroom.html"`).replace(/src="img\//g, `src="${rel}img/`).replace('class="top hide"', 'class="top light"');
+  .replace(/href="(showroom|manutencao-empresas)\.html"/g, `href="${rel}$1.html"`).replace(/src="img\//g, `src="${rel}img/`).replace('class="top hide"', 'class="top light"');
 const rod = (rel) => idx.split("<footer>")[1].split("</footer>")[0]
-  .replace(/href="#(\w+)"/g, (m, a) => `href="${rel}index.html#${a}"`).replace(/href="(showroom\.html|servicos\/)/g, `href="${rel}$1`).replace(/src="img\//g, `src="${rel}img/`);
+  .replace(/href="#(\w+)"/g, (m, a) => `href="${rel}index.html#${a}"`).replace(/href="(showroom\.html|manutencao-empresas\.html|servicos\/)/g, `href="${rel}$1`).replace(/src="img\//g, `src="${rel}img/`);
 fs.mkdirSync(path.join(RAIZ, "servicos"), { recursive: true });
 for (const s of SERV) {
   const x = SEO[s.id], rel = "../", urlP = `${URL}/servicos/${s.id}.html`;
@@ -229,8 +230,138 @@ for (const s of SERV) {
   fs.writeFileSync(path.join(RAIZ, "servicos", s.id + ".html"), html);
 }
 
+/* ---------- manutenção para empresas (planos mensais) ---------- */
+{
+  const rel = "", urlP = `${URL}/manutencao-empresas.html`;
+  const svgCheck = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg>';
+  const FAQ_M = [
+    ["Porque não mostram os preços?", "Porque um hotel com 80 quartos e uma loja de 40 m² não têm o mesmo custo. Depois da visita de diagnóstico, recebe uma proposta escrita com a mensalidade exata, sem surpresas."],
+    ["A visita de diagnóstico tem custo?", "Não. A visita e a proposta são gratuitas e sem compromisso."],
+    ["E se quiser cancelar antes do fim do contrato?", "Não há multa fixa. Fazemos o acerto descrito nas condições: só paga a diferença se recebeu em trabalhos mais do que pagou em mensalidades."],
+    ["Em que zonas fazem manutenção?", `Em ${ZONAS.join(", ")}.`]
+  ];
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Service", name: "Manutenção para empresas", serviceType: "Manutenção de edifícios", description: "Planos mensais de manutenção para hotéis, alojamento local, restaurantes, escritórios, lojas e condomínios em Lisboa e na Margem Sul.", provider: { "@id": URL + "/#empresa" }, areaServed: ZONAS.map(z => ({ "@type": "City", name: z })), url: urlP,
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Planos de manutenção", itemListElement: PLANOS.map(p => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: `Plano ${p.nome}`, description: p.resumo } })) } },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Início", item: URL + "/" }, { "@type": "ListItem", position: 2, name: "Manutenção para empresas", item: urlP }] },
+    faqLD(FAQ_M), NEGOCIO] };
+  const cartoes = PLANOS.map(p => `<article class="plano${p.destaque ? " dest" : ""} rv">
+      ${p.destaque ? '<span class="plano-tag">Mais completo para o dia a dia</span>' : ""}
+      <h3>${esc(p.nome)}</h3>
+      <p class="plano-para">${esc(p.para)}</p>
+      <p class="plano-res">${esc(p.resumo)}</p>
+      <ul class="plano-meta"><li>${esc(p.visitas)}</li><li>${esc(p.resposta)}</li></ul>
+      <ul class="plano-inc">${p.inclui.map(i => `<li>${svgCheck}<span>${esc(i)}</span></li>`).join("")}</ul>
+      <p class="plano-preco">Mensalidade definida na proposta</p>
+      <a class="btn${p.destaque ? " gold" : ""}" href="#proposta" data-plano="${esc(p.nome)}">Pedir proposta ${arrow}</a>
+    </article>`).join("\n    ");
+  const passos = PASSOS.map(([t, d]) => `<li><div><b>${esc(t)}</b><p>${esc(d)}</p></div></li>`).join("");
+  const html = `<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manutenção para empresas e hotéis em Lisboa e Margem Sul · Planos mensais | Paulo Machado</title>
+<meta name="description" content="Planos mensais de manutenção para hotéis, alojamento local, restaurantes, escritórios, lojas e condomínios. Três níveis, condições claras e proposta grátis.">
+<meta name="keywords" content="manutenção de edifícios Lisboa, manutenção hotel, manutenção alojamento local, contrato de manutenção empresas, manutenção condomínio Almada, avença manutenção Setúbal">
+<link rel="canonical" href="${urlP}">
+<link rel="icon" type="image/png" href="img/icone.png">
+<meta name="theme-color" content="#121211">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_PT"><meta property="og:site_name" content="Paulo Machado Remodelações">
+<meta property="og:title" content="Manutenção para empresas · Paulo Machado Remodelações"><meta property="og:description" content="Planos mensais de manutenção para hotéis, restaurantes, escritórios e condomínios em Lisboa e Margem Sul.">
+<meta property="og:url" content="${urlP}"><meta property="og:image" content="${URL}/img/obra-wc.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="progress" aria-hidden="true"></div>
+<header${cab(rel)}</header>
+<main id="conteudo">
+<section class="page-hero">
+  <div class="bg"><img src="img/obra-wc.jpg" alt="" width="1200" height="900"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Caminho"><a href="index.html">Início</a> / Manutenção para empresas</nav>
+    <span class="eyebrow">Planos mensais · Lisboa e Margem Sul</span>
+    <h1 style="margin-top:18px">Manutenção para empresas, hotéis e condomínios</h1>
+    <p class="lead">Uma equipa que conhece o seu espaço, visitas preventivas marcadas e resposta rápida quando algo avaria. Três planos, do mais básico ao mais completo, com regras claras para os dois lados.</p>
+    <div class="hero-ctas"><a class="btn gold" href="#proposta">Pedir proposta grátis ${arrow}</a><a class="btn ghost" href="#condicoes">Ler as condições</a></div>
+  </div>
+</section>
+<section id="planos">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Planos</span><h2>Do essencial ao completo.</h2></div><p>Cada plano tem visitas preventivas, horas de mão de obra incluídas e um tempo de resposta garantido. A mensalidade é definida numa proposta escrita, depois de conhecermos o espaço.</p></div>
+    <div class="planos">
+    ${cartoes}
+    </div>
+    <p class="planos-nota">Em todos os planos, o material é faturado à parte e as obras maiores têm orçamento próprio, com o desconto do plano.</p>
+  </div>
+</section>
+<section style="background:var(--bg2)">
+  <div class="wrap svc-page">
+    <div class="prose">
+      <span class="eyebrow">Como funciona</span>
+      <h2 style="margin-top:18px">Do pedido ao primeiro relatório.</h2>
+      <ol class="svc-steps">${passos}</ol>
+    </div>
+    <aside class="side">
+      <div class="card"><h3>Para quem</h3><ul>${TIPOS.filter(t => t !== "Outro").map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      <div class="card"><h3>Em resumo</h3><ul><li>Visita de diagnóstico e proposta grátis</li><li>Contrato de ${REGRAS.fidelizacaoMeses} meses</li><li>Carência de ${REGRAS.carenciaDias} dias</li><li>Sem multa fixa por cancelar</li><li>Relatório de tudo o que é feito</li></ul></div>
+    </aside>
+  </div>
+</section>
+<section id="condicoes">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Condições</span><h2>Regras claras, para ninguém sair a perder.</h2></div><p>Este é o resumo das condições dos planos. O contrato escrito, entregue com a proposta, contém todas as condições e é o documento que prevalece.</p></div>
+    <div class="faq">${faqHTML(CONDICOES)}</div>
+  </div>
+</section>
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes.</h2></div></div>
+    <div class="faq">${faqHTML(FAQ_M)}</div>
+  </div>
+</section>
+<section id="proposta">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Proposta</span>
+      <h2 style="margin-top:18px;font-size:clamp(38px,5vw,64px);font-weight:500">Peça a sua proposta.</h2>
+      <p style="color:var(--ink2);margin-top:18px">Preencha o formulário e enviamos o pedido diretamente pelo WhatsApp. Marcamos a visita de diagnóstico, sem custo e sem compromisso.</p>
+    </div>
+    <form class="proposta" novalidate>
+      <h3>Que plano lhe interessa?</h3>
+      <div class="opts">${[...PLANOS.map(p => p.nome), "Ainda não sei"].map((n, i) => `<label><input type="radio" name="plano" value="${esc(n)}"${i === PLANOS.length ? " checked" : ""}>${esc(n)}</label>`).join("")}</div>
+      <div class="fields">
+        <label>Tipo de espaço<select name="tipo">${TIPOS.map(t => `<option>${esc(t)}</option>`).join("")}</select></label>
+        <label>Localidade<select name="local">${ZONAS.map(z => `<option>${esc(z)}</option>`).join("")}<option>Outra</option></select></label>
+        <label>Empresa<input name="empresa" autocomplete="organization"></label>
+        <label>Dimensão<input name="dim" placeholder="Ex.: 30 quartos, 200 m², 3 lojas"></label>
+        <label>Nome<input name="nome" autocomplete="name" required></label>
+        <label>Telemóvel<input name="tel" type="tel" autocomplete="tel" required placeholder="9xx xxx xxx"></label>
+        <label class="full">O que precisa (opcional)<textarea name="msg" placeholder="Ex.: hotel com 40 quartos, queremos visitas mensais e resposta rápida a fugas de água"></textarea></label>
+      </div>
+      <div class="wz-nav"><span></span><button type="submit" class="btn gold">Enviar pelo WhatsApp</button></div>
+      <p class="wz-note">Os seus dados servem apenas para responder ao seu pedido.</p>
+      <p class="wz-err" role="alert"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>${rod(rel)}</footer>
+<a class="wa" href="https://wa.me/351935624419?text=${encodeURIComponent("Olá! Gostaria de uma proposta de manutenção para a minha empresa.")}" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3"/></svg></a>
+<nav class="mbar" aria-label="Contacto rápido"><a href="tel:+351935624419">Ligar</a><a href="https://wa.me/351935624419" target="_blank" rel="noopener">WhatsApp</a></nav>
+<script src="site.js" defer></script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(RAIZ, "manutencao-empresas.html"), html);
+}
+
 /* ---------- sitemap e robots ---------- */
-const urls = [["/", "1.0"], ["/showroom.html", "0.8"], ...SERV.map(s => [`/servicos/${s.id}.html`, "0.9"])];
+const urls = [["/", "1.0"], ["/showroom.html", "0.8"], ["/manutencao-empresas.html", "0.9"], ...SERV.map(s => [`/servicos/${s.id}.html`, "0.9"])];
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `<url><loc>${URL}${u}</loc><lastmod>${HOJE}</lastmod><priority>${p}</priority></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /ferramentas/\nSitemap: ${URL}/sitemap.xml\n`);
-console.log("gerado:", 1 + SERV.length, "páginas");
+console.log("gerado:", 2 + SERV.length, "páginas");

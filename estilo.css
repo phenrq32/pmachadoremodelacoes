@@ -456,3 +456,29 @@ footer .slogan{font-family:var(--serif);font-style:italic;font-size:22px;color:v
 .ad-tag.a{left:12px}.ad-tag.d{right:12px;background:rgba(138,115,80,.9)}
 .ad figcaption{font-size:13.5px;color:var(--ink2,#555);margin-top:10px}
 @media (max-width:900px){.gal.obras{grid-template-columns:repeat(2,1fr)}.ads{grid-template-columns:1fr}}
+
+/* ---------- Manutenção para empresas: planos ---------- */
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plano{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;padding:34px 30px}
+.plano.dest{border-color:var(--ink);box-shadow:0 24px 50px -34px rgba(20,20,20,.45)}
+.plano-tag{position:absolute;top:-13px;left:30px;background:var(--dark);color:var(--on-dark);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.plano h3{font-size:40px;font-weight:500}
+.plano-para{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-d);margin-top:8px}
+.plano-res{color:var(--ink2);font-size:15px;margin-top:14px}
+.plano-meta{list-style:none;display:grid;gap:8px;margin:22px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600}
+.plano-inc{list-style:none;display:grid;gap:11px;font-size:14.5px;flex:1;align-content:start}
+.plano-inc li{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:start}
+.plano-inc svg{color:var(--acc);margin-top:4px}
+.plano-preco{font-size:13px;color:var(--ink2);margin:26px 0 16px}
+.plano .btn{width:100%}
+.planos-nota{margin-top:28px;font-size:14px;color:var(--ink2)}
+.proposta{background:#fff;border:1px solid var(--line);border-radius:6px;padding:40px}
+.proposta h3{font-size:30px;margin-bottom:18px}
+.proposta .fields{margin-top:22px}
+.proposta .opts input{border-radius:50%}
+#condicoes .faq summary{font-size:21px}
+@media (max-width:1080px){.planos{grid-template-columns:1fr;max-width:620px}}
+@media (max-width:560px){.plano,.proposta{padding:28px 22px}.proposta .fields,.proposta .opts{grid-template-columns:1fr}}
+/* menu com 8 entradas: compactar em ecrãs médios antes do menu móvel */
+@media (min-width:861px) and (max-width:1280px){.menu{gap:18px}.menu a{font-size:13px}.menu .btn{padding:11px 16px;font-size:12.5px}}
+@media (min-width:861px) and (max-width:1000px){header.top .logo-text{display:none}}
