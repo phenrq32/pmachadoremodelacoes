@@ -122,7 +122,7 @@
     // pré-selecionar a partir de links "Pedir orçamento" de cada serviço
     $$("[data-orc]").forEach(a => a.addEventListener("click", () => { const v = a.dataset.orc; $$("input[name=servico]", wz).forEach(i => i.checked = i.value === v); mostra(0); }));
   }
-  /* ---------- Pedido de proposta (manutenção para empresas) ---------- */
+  /* ---------- Pedido de proposta (planos de manutenção) ---------- */
   const pp = $(".proposta");
   if (pp) {
     const err = $(".wz-err", pp);
@@ -132,7 +132,7 @@
       if (!pp.nome.value.trim()) { err.textContent = "Indique o seu nome."; return; }
       if (pp.tel.value.replace(/\D/g, "").length < 9) { err.textContent = "Indique um número de telemóvel válido."; return; }
       const plano = $("input[name=plano]:checked", pp)?.value || "Ainda não sei";
-      const t = [`Olá! Gostaria de pedir uma proposta de manutenção.`, ``, `Plano: ${plano}`, `Tipo de espaço: ${pp.tipo.value}`, `Empresa: ${pp.empresa.value.trim() || "-"}`, `Localidade: ${pp.local.value}`, `Dimensão: ${pp.dim.value.trim() || "-"}`, `Nome: ${pp.nome.value.trim()}`, `Telemóvel: ${pp.tel.value.trim()}`, pp.msg.value.trim() ? `\n${pp.msg.value.trim()}` : ""].join("\n");
+      const t = [`Olá! Gostaria de pedir uma proposta de manutenção.`, ``, `Plano: ${plano}`, `Tipo de cliente: ${pp.tipo.value}`, `Empresa: ${pp.empresa.value.trim() || "-"}`, `Localidade: ${pp.local.value}`, `Dimensão: ${pp.dim.value.trim() || "-"}`, `Nome: ${pp.nome.value.trim()}`, `Telemóvel: ${pp.tel.value.trim()}`, pp.msg.value.trim() ? `\n${pp.msg.value.trim()}` : ""].join("\n");
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(t), "_blank", "noopener");
     });
   }

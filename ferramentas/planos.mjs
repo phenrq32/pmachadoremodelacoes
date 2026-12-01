@@ -1,4 +1,4 @@
-// Planos de manutenção para empresas: conteúdo da página manutencao-empresas.html
+// Planos de manutenção (senhorios, empresas, hotéis, condomínios): conteúdo da página manutencao.html
 // Todas as regras do contrato estão aqui, num só sítio, para serem fáceis de rever e alterar.
 // Não há preços na página: cada cliente recebe uma proposta escrita depois da visita de diagnóstico.
 
@@ -17,7 +17,7 @@ export const PLANOS = [
   {
     id: "essencial",
     nome: "Essencial",
-    para: "Escritórios, lojas e espaços pequenos",
+    para: "Senhorios com 1 ou 2 casas, escritórios e lojas",
     resumo: "Prevenção regular das instalações de água e eletricidade, para evitar avarias antes de acontecerem.",
     visitas: "1 visita preventiva por trimestre",
     resposta: "Avarias: deslocação até 3 dias úteis",
@@ -26,14 +26,15 @@ export const PLANOS = [
       "Verificação da eletricidade: quadro, disjuntores, diferenciais, tomadas e iluminação",
       "Pequenas reparações dentro das horas mensais do plano",
       "Relatório escrito depois de cada visita",
+      "Pedidos de avaria do inquilino ou do responsável do espaço atendidos diretamente",
       "Desconto na mão de obra de obras e reparações fora do plano"
     ]
   },
   {
     id: "profissional",
     nome: "Profissional",
-    para: "Restaurantes, clínicas, alojamento local e ginásios",
-    resumo: "Para espaços com muito uso e clientes todos os dias, onde a imagem e o funcionamento não podem falhar.",
+    para: "Senhorios com várias casas, alojamento local, restaurantes e clínicas",
+    resumo: "Para quem tem vários imóveis ou espaços com muito uso, onde a imagem e o funcionamento não podem falhar.",
     visitas: "1 visita preventiva por mês",
     resposta: "Avarias: deslocação até 1 dia útil",
     destaque: true,
@@ -43,13 +44,15 @@ export const PLANOS = [
       "Reparação de pladur, juntas, silicones e pequenas zonas de pavimento",
       "Mais horas mensais incluídas do que no Essencial",
       "Relatório mensal com fotografias",
+      "Vistoria com fotografias à entrada e à saída de cada inquilino",
+      "Preparação da casa entre inquilinos com o desconto do plano",
       "Desconto maior na mão de obra de obras fora do plano"
     ]
   },
   {
     id: "integral",
     nome: "Integral",
-    para: "Hotéis, condomínios e empresas com vários espaços",
+    para: "Hotéis, condomínios, gestores de imóveis e empresas com vários espaços",
     resumo: "Manutenção completa, com um técnico responsável fixo e um plano anual para o edifício.",
     visitas: "Visitas quinzenais ou calendário à medida",
     resposta: "Urgências: deslocação no próprio dia útil",
@@ -65,7 +68,7 @@ export const PLANOS = [
 ];
 
 export const PASSOS = [
-  ["Pedido de proposta", "Diz-nos o tipo de espaço, a localidade e a dimensão. Respondemos no próprio dia útil."],
+  ["Pedido de proposta", "Diz-nos o tipo de imóvel ou de espaço, a localidade e a dimensão. Respondemos no próprio dia útil."],
   ["Visita de diagnóstico gratuita", "Vamos ao local, verificamos as instalações e registamos em relatório, com fotografias, o estado em que tudo está."],
   ["Proposta escrita", "Recebe o plano recomendado, a mensalidade, as horas incluídas, os tempos de resposta e a lista do que não está incluído."],
   ["Contrato e início", "Assinamos o contrato, marcamos o calendário de visitas e começa o período de carência."],
@@ -97,12 +100,14 @@ export const CONDICOES = [
     `A mensalidade não muda durante os ${R.fidelizacaoMeses} meses do contrato. Na renovação pode ser atualizada, com aviso por escrito de ${R.avisoAtualizacaoDias} dias, e o cliente pode decidir não renovar.`],
   ["Mudar de plano",
     "Pode subir de plano a qualquer momento, com efeito a partir do mês seguinte e sem nova carência. Descer de plano é possível na renovação do contrato."],
+  ["Casas arrendadas e inquilinos",
+    `Nas casas arrendadas, o cliente é o senhorio: é a ele que faturamos e é ele que aprova os custos. O inquilino pode contactar-nos diretamente para pedir uma reparação. Avançamos sem perguntar ao senhorio quando o trabalho cabe nas horas do plano. Quando é preciso material ou horas a mais, só avançamos depois de o senhorio aprovar, exceto numa urgência que cause danos ao imóvel, como uma fuga de água ativa, em que fazemos só o necessário para travar o dano e avisamos logo. Os estragos causados pelo inquilino não estão incluídos no plano: orçamentamos a reparação ao senhorio e entregamos o relatório com fotografias, que o senhorio pode usar junto do inquilino. A divisão de custos entre senhorio e inquilino é decidida entre eles e pelo contrato de arrendamento, não por nós.`],
   ["Acesso aos espaços",
-    "O cliente garante o acesso aos espaços nas datas combinadas. Se não for possível entrar, remarcamos a visita uma vez. Uma segunda falta seguida de acesso conta como visita feita."],
+    "O cliente garante o acesso aos espaços nas datas combinadas, incluindo, nas casas arrendadas, o acordo do inquilino. Se não for possível entrar, remarcamos a visita uma vez. Uma segunda falta seguida de acesso conta como visita feita."],
   ["Garantia das reparações",
     "Se uma reparação feita por nós voltar a falhar pelo mesmo motivo, voltamos e corrigimos sem custo de mão de obra."],
   ["Registo de tudo o que é feito",
     "Cada visita e cada reparação ficam registadas em relatório, com data, trabalho feito, horas e material. O cliente sabe sempre o que recebeu pela mensalidade."]
 ];
 
-export const TIPOS = ["Hotel", "Alojamento local", "Restaurante ou café", "Escritório", "Loja", "Clínica ou consultório", "Ginásio", "Condomínio", "Outro"];
+export const TIPOS = ["Senhorio com uma casa arrendada", "Senhorio com várias casas arrendadas", "Gestão de imóveis ou imobiliária", "Alojamento local", "Hotel", "Condomínio", "Restaurante ou café", "Escritório", "Loja", "Clínica ou consultório", "Ginásio", "Outro"];
