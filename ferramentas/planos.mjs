@@ -20,7 +20,7 @@ export const PLANOS = [
     para: "Senhorios com 1 ou 2 casas, escritórios e lojas",
     resumo: "Prevenção regular das instalações de água e eletricidade, para evitar avarias antes de acontecerem.",
     visitas: "1 visita preventiva por trimestre",
-    resposta: "Avarias: deslocação até 3 dias úteis",
+    resposta: "Avarias: deslocação até 7 dias úteis",
     inclui: [
       "Verificação da canalização: fugas, torneiras, autoclismos, sifões e esgotos",
       "Verificação da eletricidade: quadro, disjuntores, diferenciais, tomadas e iluminação",
@@ -36,7 +36,7 @@ export const PLANOS = [
     para: "Senhorios com várias casas, alojamento local, restaurantes e clínicas",
     resumo: "Para quem tem vários imóveis ou espaços com muito uso, onde a imagem e o funcionamento não podem falhar.",
     visitas: "1 visita preventiva por mês",
-    resposta: "Avarias: deslocação até 1 dia útil",
+    resposta: "Avarias: deslocação até 5 dias úteis",
     destaque: true,
     inclui: [
       "Tudo o que inclui o plano Prime",
@@ -55,7 +55,7 @@ export const PLANOS = [
     para: "Hotéis, condomínios, gestores de imóveis e empresas com vários espaços",
     resumo: "Manutenção completa, com um técnico responsável fixo e um plano anual para o edifício.",
     visitas: "Visitas quinzenais ou calendário à medida",
-    resposta: "Urgências: deslocação no próprio dia útil",
+    resposta: "Avarias: deslocação até 3 dias úteis",
     inclui: [
       "Tudo o que inclui o plano Elite",
       "Zonas comuns, quartos, corredores e espaços técnicos",

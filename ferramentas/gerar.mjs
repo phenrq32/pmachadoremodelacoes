@@ -287,7 +287,7 @@ for (const s of SERV) {
     <nav class="crumbs" aria-label="Caminho"><a href="index.html">Início</a> / Planos de manutenção</nav>
     <span class="eyebrow">Planos mensais · Lisboa e Margem Sul</span>
     <h1 style="margin-top:18px">Manutenção para senhorios, empresas e hotéis</h1>
-    <p class="lead">Para quem tem casas arrendadas, negócios ou edifícios para manter. Uma equipa que conhece o seu imóvel, visitas preventivas marcadas e resposta rápida quando algo avaria. Três planos, do mais básico ao mais completo, com regras claras para os dois lados.</p>
+    <p class="lead">Para quem tem casas arrendadas, negócios ou edifícios para manter. Uma equipa que conhece o seu imóvel, visitas preventivas marcadas e um prazo garantido de resposta quando algo avaria. Três planos, do mais básico ao mais completo, com regras claras para os dois lados.</p>
     <div class="hero-ctas"><a class="btn gold" href="#proposta">Pedir proposta grátis ${arrow}</a><a class="btn ghost" href="#condicoes">Ler as condições</a></div>
   </div>
 </section>
