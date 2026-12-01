@@ -309,7 +309,7 @@ for (const s of SERV) {
     </div>
     <aside class="side">
       <div class="card"><h3>Para quem</h3><ul>${["Senhorios", "Gestores de imóveis e imobiliárias", "Alojamento local", "Hotéis", "Condomínios", "Restaurantes e cafés", "Escritórios e lojas", "Clínicas e ginásios"].map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
-      <div class="card"><h3>Em resumo</h3><ul><li>Visita de diagnóstico e proposta grátis</li><li>Contrato de ${REGRAS.fidelizacaoMeses} meses</li><li>Carência de ${REGRAS.carenciaDias} dias</li><li>Sem multa fixa por cancelar</li><li>Relatório de tudo o que é feito</li></ul></div>
+      <div class="card"><h3>Em resumo</h3><ul><li>Visita de diagnóstico e proposta grátis</li><li>Contrato semestral, de ${REGRAS.fidelizacaoMeses} meses</li><li>Carência de ${REGRAS.carenciaDias} dias</li><li>Sem multa fixa por cancelar</li><li>Relatório de tudo o que é feito</li></ul></div>
     </aside>
   </div>
 </section>

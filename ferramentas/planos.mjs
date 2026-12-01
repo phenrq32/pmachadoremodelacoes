@@ -5,8 +5,8 @@
 /* Números das regras (mudar aqui atualiza o texto da página inteira) */
 export const REGRAS = {
   carenciaDias: 30,
-  fidelizacaoMeses: 12,
-  avisoCancelamentoDias: 30,
+  fidelizacaoMeses: 6,
+  avisoCancelamentoDias: 15,
   avisoAtualizacaoDias: 60,
   pagamentoAteDia: 8,
   suspensaoAtrasoDias: 15,
