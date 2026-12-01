@@ -251,7 +251,7 @@ for (const s of SERV) {
       <h3>${esc(p.nome)}</h3>
       <p class="plano-para">${esc(p.para)}</p>
       <p class="plano-res">${esc(p.resumo)}</p>
-      <ul class="plano-meta"><li>${esc(p.visitas)}</li><li>${esc(p.resposta)}</li></ul>
+      <ul class="plano-meta"><li>${esc(p.visitas)}</li><li>${esc(p.resposta)}</li><li>Urgências: deslocação no próprio dia útil</li></ul>
       <ul class="plano-inc">${p.inclui.map(i => `<li>${svgCheck}<span>${esc(i)}</span></li>`).join("")}</ul>
       <p class="plano-preco">Mensalidade definida na proposta</p>
       <a class="btn${p.destaque ? " gold" : ""}" href="#proposta" data-plano="${esc(p.nome)}">Pedir proposta ${arrow}</a>
