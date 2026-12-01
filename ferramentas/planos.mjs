@@ -7,7 +7,7 @@ export const REGRAS = {
   carenciaDias: 30,
   fidelizacaoMeses: 6,
   avisoCancelamentoDias: 15,
-  avisoAtualizacaoDias: 60,
+  avisoAtualizacaoDias: 30,
   pagamentoAteDia: 8,
   suspensaoAtrasoDias: 15,
   horario: "dias úteis, das 9h às 18h"
