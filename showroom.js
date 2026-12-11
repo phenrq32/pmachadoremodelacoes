@@ -18,11 +18,15 @@ const $ = s => document.querySelector(s);
 const MOBILE = matchMedia("(max-width:900px)").matches || (navigator.hardwareConcurrency || 8) <= 4;
 
 /* ================= Paletas ================= */
+/* Carta Richimi Koncreto: tons medidos em fotografias do mostruário da fábrica (dez. 2026), com correção de branco. */
 const MICRO = [
-  ["Brancos", [["Branco Gelo", "#f2ede6"], ["Pérola", "#ece2dc"], ["Marfim", "#efe1cb"], ["Linho", "#e6dbd2"], ["Cal", "#ddd0c6"], ["Névoa", "#d6cfcc"]]],
-  ["Cinzas", [["Greige", "#c0b5ae"], ["Cimento", "#a8a4a2"], ["Pedra", "#9b9590"], ["Fumo", "#8a8581"], ["Grafite", "#74716f"], ["Antracite", "#55524e"]]],
-  ["Areias", [["Areia", "#e9d3b8"], ["Trigo", "#e2bc8c"], ["Duna", "#cba274"], ["Camelo", "#c09670"], ["Taupe", "#968779"], ["Visom", "#7f6a58"]]],
-  ["Terras", [["Ocre Claro", "#e8b062"], ["Ocre", "#c68b43"], ["Âmbar", "#b86f22"], ["Nogueira", "#7b5b3d"], ["Café", "#5f4a38"], ["Terracota", "#7d3d22"]]]
+  ["Cinzas quentes", [["Koncreto 1020", "#979185"], ["Koncreto 1030", "#9f9990"], ["Koncreto 1040", "#b4b4b6"], ["Koncreto 1050", "#a0a4ac"], ["Koncreto 1060", "#7e828a"], ["Koncreto 1080", "#dad5c6"], ["Koncreto 1090", "#b5ad9a"], ["Koncreto 1100", "#989083"], ["Koncreto 1130", "#8e9498"], ["Koncreto 1140", "#878c8a"], ["Koncreto 1150", "#727574"], ["Koncreto 1160", "#6a6962"]]],
+  ["Areias e ocres", [["Koncreto 1170", "#a59a70"], ["Koncreto 1180", "#958c65"], ["Koncreto 1190", "#b9a876"], ["Koncreto 1200", "#978762"], ["Koncreto 1220", "#463a20"], ["Koncreto 1230", "#acaea2"], ["Koncreto 1240", "#b5b6a3"], ["Koncreto 1260", "#ccbfa0"], ["Koncreto 1270", "#a29675"], ["Koncreto 1280", "#c2b08b"], ["Koncreto 1290", "#b9a272"], ["Koncreto 1300", "#8d774d"], ["Koncreto 1320", "#ab9868"], ["Koncreto 1330", "#866e33"], ["Koncreto 1340", "#8b6f39"], ["Koncreto 1370", "#98886a"], ["Koncreto 1380", "#6d5e3f"], ["Koncreto 1410", "#695036"], ["Koncreto 1420", "#72512b"], ["Koncreto 1440", "#c4baa1"], ["Koncreto 1450", "#c9bb9a"], ["Koncreto 1460", "#a99e7f"], ["Koncreto 1470", "#d7c38f"]]],
+  ["Terras", [["Koncreto 1490", "#bf9d5e"], ["Koncreto 1500", "#baa180"], ["Koncreto 1510", "#9b7159"], ["Koncreto 1520", "#8e653e"], ["Koncreto 1530", "#6c432c"], ["Koncreto 1540", "#8f7f6c"], ["Koncreto 1550", "#c7bb9e"], ["Koncreto 1570", "#a18f71"], ["Koncreto 1590", "#c79d7c"], ["Koncreto 1600", "#97775d"], ["Koncreto 1610", "#7c5436"], ["Koncreto 1620", "#917f6a"], ["Koncreto 1630", "#cbb399"], ["Koncreto 1640", "#9c7e60"]]],
+  ["Rosados e terracotas", [["Koncreto 1650", "#d7cdbd"], ["Koncreto 1660", "#ccbbac"], ["Koncreto 1670", "#a67c69"], ["Koncreto 1680", "#8c614b"], ["Koncreto 1690", "#ab6944"], ["Koncreto 1700", "#a46345"], ["Koncreto 1710", "#bfaf9e"], ["Koncreto 1730", "#be9c84"], ["Koncreto 1740", "#856b5d"], ["Koncreto 1750", "#965d49"], ["Koncreto 1760", "#9a634e"], ["Koncreto 1770", "#ebdfd5"], ["Koncreto 1780", "#ddcec2"], ["Koncreto 1800", "#734b3e"]]],
+  ["Vermelhos e lilases", [["Koncreto 1810", "#78514e"], ["Koncreto 1820", "#633f3a"], ["Koncreto 1830", "#6e4c47"], ["Koncreto 1840", "#63342e"], ["Koncreto 1850", "#482620"], ["Koncreto 1860", "#5d312a"], ["Koncreto 1890", "#c3aea1"], ["Koncreto 1900", "#ada9b7"]]],
+  ["Cinzas e azuis", [["Koncreto 1910", "#cdd4db"], ["Koncreto 1920", "#a2a2a4"], ["Koncreto 1930", "#abadb1"], ["Koncreto 1940", "#828485"], ["Koncreto 1950", "#6b6a61"], ["Koncreto 1970", "#4f5a6a"], ["Koncreto 1990", "#b8b9b9"], ["Koncreto 2000", "#d3d5d6"], ["Koncreto 2010", "#abb1b2"], ["Koncreto 2020", "#8a8a84"], ["Koncreto 2030", "#45443a"], ["Koncreto 2050", "#7f8d9b"], ["Koncreto 2060", "#7d8ea0"], ["Koncreto 2070", "#c8cfd6"], ["Koncreto 2080", "#8b9498"], ["Koncreto 2090", "#a4a6a7"], ["Koncreto 2100", "#657580"]]],
+  ["Verdes", [["Koncreto 2110", "#51584d"], ["Koncreto 2120", "#313b34"], ["Koncreto 2140", "#667c74"], ["Koncreto 2150", "#d6d6d1"], ["Koncreto 2180", "#393d32"], ["Koncreto 2190", "#26321f"], ["Koncreto 2210", "#acb09f"], ["Koncreto 2220", "#435442"]]]
 ];
 const TINTA = [
   ["Neutros", [["Branco Puro", "#f6f5f1"], ["Branco Quebrado", "#efeadf"], ["Linho", "#e6ddcf"], ["Greige", "#cfc5b6"], ["Pedra", "#b3aa9c"], ["Carvão", "#4b4a47"]]],
@@ -60,7 +64,7 @@ const LUZ_EXT = {
 /* ================= Estado ================= */
 const S = {
   svc: "microcimento", step: -1,
-  micro: { surf: "piso", cor: { piso: "Cimento", parede: "Linho", bancada: "Cimento" }, tex: "F", ver: "matte" },
+  micro: { surf: "piso", cor: { piso: "Koncreto 1100", parede: "Koncreto 1650", bancada: "Koncreto 1100" }, tex: "F", ver: "matte" },
   tinta: { alvo: "paredes", cor: "Branco Quebrado", destaque: "Sálvia", usaDestaque: true, acab: "mate" },
   pav: "flutuante", fach: { cor: "Creme", barra: "Cinza Granito" }, torn: "latao",
   pladur: { sanca: true, nicho: true }, ilum: { spots: true, fita: true, pendente: true },
@@ -68,6 +72,8 @@ const S = {
 };
 try { const g = JSON.parse(localStorage.getItem("pm-sr2") || "null"); if (g) for (const k in g) if (k in S && typeof S[k] === typeof g[k]) S[k] = typeof g[k] === "object" ? Object.assign(S[k], g[k]) : g[k]; } catch (e) {}
 S.step = -1;
+/* cores guardadas de versões antigas da paleta */
+for (const k in S.micro.cor) if (!MICRO.some(([, l]) => l.some(([n]) => n === S.micro.cor[k]))) S.micro.cor[k] = { piso: "Koncreto 1100", parede: "Koncreto 1650", bancada: "Koncreto 1100" }[k] || "Koncreto 1100";
 const hashSvc = location.hash.replace("#", "");
 if (SERV.some(s => s.id === hashSvc)) S.svc = hashSvc;
 const guardar = () => { try { localStorage.setItem("pm-sr2", JSON.stringify(S)); } catch (e) {} };
@@ -869,7 +875,7 @@ function montarCfg() {
       <div class="surf" id="surf">${surfs.map(([k, n]) => `<button data-k="${k}" class="${k === S.micro.surf ? "on" : ""}"><i style="background:${COR[S.micro.cor[k]]}"></i>${n}</button>`).join("")}</div>
       <button class="link" id="applyAll">Aplicar esta cor a todas as superfícies</button>
       <div id="palMicro">${swHTML(MICRO, S.micro.cor[S.micro.surf])}</div>
-      <p class="note">Tons aproximados da carta Richimi Koncreto (132 cores). Confirme sempre no mostruário físico, que levamos a sua casa.</p>
+      <p class="note">${MICRO.reduce((t, [, l]) => t + l.length, 0)} cores da carta Richimi Koncreto, com o código de fábrica. Os tons no ecrã são aproximados: confirme sempre no mostruário físico, que levamos a sua casa.</p>
       <p class="sub">Textura</p>${seg("tex", [["F", "Fina (F)"], ["R", "Rústica (R)"]], S.micro.tex)}
       <p class="sub">Verniz</p>${seg("ver", [["matte", "Ultra Matte"], ["acet", "Acetinado"]], S.micro.ver)}</div>`);
   }
