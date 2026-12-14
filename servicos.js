@@ -7,18 +7,18 @@
   window.PM_FIN = FIN;
   window.PM_SERVICOS = [
     {
-      id: "microcimento", nome: "Microcimento e Mortex", curto: "Superfícies contínuas, sem juntas",
+      id: "microcimento", nome: "Microcimento", curto: "Superfícies contínuas, sem juntas",
       cena: "wc", cfg: ["micro", "luz"],
-      desc: "Revestimento contínuo de alta resistência para pavimentos, paredes, casas de banho, bancadas e bases de duche. Aplicamos microcimento Richimi Koncreto, fabricado em Portugal, em 132 cores de catálogo, com textura fina ou rústica e verniz Ultra Matte ou acetinado.",
+      desc: "Revestimento contínuo de alta resistência para pavimentos, paredes, casas de banho, bancadas e bases de duche. Aplicamos microcimento de fabrico português, em mais de 130 cores, com textura fina ou rústica e verniz Ultra Matte ou acetinado.",
       tempo: "5 a 8 dias úteis", ref: "Casa de banho ou pavimento até 40 m². Uso pleno cerca de 7 dias após o verniz.",
-      inclui: ["Preparação e reparação do suporte", "Primário e malha de fibra de vidro", "4 camadas Koncreto (2 base + 2 acabamento)", "Selante e 2 demãos de verniz"],
+      inclui: ["Preparação e reparação do suporte", "Primário e malha de fibra de vidro", "4 camadas de microcimento (2 base + 2 acabamento)", "Selante e 2 demãos de verniz"],
       img: "img/servico-microcimento.jpg",
       passos: [
         { t: "Proteção e preparação do suporte", dur: "1 dia", d: "Protegemos a casa, retiramos o que estiver solto, reparamos fissuras e regularizamos. Verificamos humidade e aderência do suporte.", s: S({ piso: "betao", paredes: "reboco", moveis: 0, obra: 1, luzes: 0 }), cam: "geral" },
         { t: "Primário de aderência", dur: "½ dia", d: "O primário garante a ligação entre o suporte e o microcimento e controla a absorção.", s: S({ piso: "micro0", paredes: "micro0", moveis: 0, obra: 1, luzes: 0 }), cam: "piso" },
         { t: "Malha de fibra de vidro", dur: "½ dia", d: "Fica embebida na primeira camada, reforça o sistema e evita o aparecimento de fissuras.", s: S({ piso: "micro1", paredes: "micro1", moveis: 0, obra: 1, luzes: 0 }), cam: "piso" },
-        { t: "Duas camadas de base Koncreto R", dur: "2 dias", d: "Aplicadas à talocha, com lixagem entre camadas. Criam a base resistente e já levam a cor escolhida.", s: S({ piso: "micro2", paredes: "micro2", moveis: 0, obra: 1, luzes: 0 }), cam: "rasante" },
-        { t: "Duas camadas de acabamento Koncreto F", dur: "2 dias", d: "Camadas finas que definem o efeito final e as nuances naturais da talocha.", s: S({ piso: "micro3", paredes: "micro3", moveis: 0, obra: 1, luzes: 0 }), cam: "rasante" },
+        { t: "Duas camadas de base", dur: "2 dias", d: "Aplicadas à talocha, com lixagem entre camadas. Criam a base resistente e já levam a cor escolhida.", s: S({ piso: "micro2", paredes: "micro2", moveis: 0, obra: 1, luzes: 0 }), cam: "rasante" },
+        { t: "Duas camadas de acabamento", dur: "2 dias", d: "Camadas finas que definem o efeito final e as nuances naturais da talocha.", s: S({ piso: "micro3", paredes: "micro3", moveis: 0, obra: 1, luzes: 0 }), cam: "rasante" },
         { t: "Selante e verniz", dur: "1 a 2 dias", d: "Selante acrílico e duas demãos de Top Coat (Ultra Matte ou Acetinado) para proteger contra água, manchas e desgaste.", s: S({ moveis: 0, luzes: 0 }), cam: "rasante" },
         { t: "Montagem e entrega", dur: "1 dia", d: "Montamos louças e acessórios, limpamos tudo e entregamos. Tráfego ligeiro após 24 a 48 h e uso pleno após cerca de 7 dias.", s: S({}), cam: "geral" }
       ]

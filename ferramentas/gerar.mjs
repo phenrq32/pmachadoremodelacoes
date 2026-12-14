@@ -4,6 +4,8 @@ import fs from "fs"; import path from "path"; import vm from "vm"; import { file
 import { PLANOS, PASSOS, CONDICOES, TIPOS, REGRAS, DISPONIVEL } from "./planos.mjs";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const URL = "https://pmremodelacoes.pt";
+// Página de planos de manutenção: fica fora do site público até ser lançada. Pôr true para a voltar a gerar.
+const PUBLICAR_MANUTENCAO = false;
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(RAIZ, "servicos.js"), "utf8"), ctx);
 const SERV = ctx.window.PM_SERVICOS;
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -13,12 +15,12 @@ const ZONAS = ["Lisboa", "Oeiras", "Cascais", "Amadora", "Odivelas", "Loures", "
 /* Conteúdo SEO de cada serviço (página própria) */
 const SEO = {
   microcimento: {
-    title: "Microcimento em Lisboa e Margem Sul · Richimi Koncreto | Paulo Machado",
+    title: "Microcimento em Lisboa e Margem Sul | Paulo Machado",
     h1: "Microcimento em Lisboa e Margem Sul",
-    kw: "microcimento Lisboa, microcimento Almada, microcimento Setúbal, microcimento casa de banho, Mortex, pavimento contínuo",
+    kw: "microcimento Lisboa, microcimento Almada, microcimento Setúbal, microcimento casa de banho, pavimento contínuo",
     texto: [
       "O microcimento é um revestimento contínuo, sem juntas, com apenas 2 a 3 mm de espessura. Pode ser aplicado sobre o pavimento ou o azulejo existente, sem demolições, e cria superfícies elegantes em pavimentos, paredes, casas de banho, bases de duche, escadas e bancadas.",
-      "Trabalhamos com o sistema Koncreto da Richimi, microcimento fabricado em Portugal desde 2008, disponível em 132 cores de catálogo, em textura fina (F) ou rústica (R), com vernizes Ultra Matte ou acetinado próprios para zonas húmidas.",
+      "Trabalhamos com um microcimento de fabrico português, disponível em mais de 130 cores, em textura fina (F) ou rústica (R), com vernizes Ultra Matte ou acetinado próprios para zonas húmidas.",
       "Antes da obra pode experimentar cores, texturas e luz no nosso showroom 3D. Na visita levamos o mostruário físico para escolher a cor final com a luz real da sua casa."
     ],
     faq: [["O microcimento pode ser aplicado sobre azulejo?", "Sim. Depois de verificar a aderência e de preencher as juntas, aplicamos primário e malha de fibra de vidro e o microcimento diretamente sobre o azulejo existente, sem demolições."], ["O microcimento é escorregadio na casa de banho?", "Com o verniz adequado e a textura certa, não. Em bases de duche usamos acabamentos com maior aderência."], ["Quanto tempo dura o microcimento?", "Bem aplicado e com a manutenção do verniz, dura muitos anos. Recomendamos renovar o verniz em zonas de muito uso ao fim de alguns anos."]]
@@ -106,7 +108,7 @@ const FAQ_GERAL = [
   ["Em que zonas trabalham?", "Em Lisboa (Lisboa, Oeiras, Cascais, Amadora, Odivelas e Loures) e em toda a Margem Sul (Almada, Seixal, Barreiro, Moita, Montijo, Alcochete, Sesimbra, Palmela e Setúbal). Não realizamos obras na zona Norte."],
   ["Quanto tempo demora uma obra?", "Cada serviço tem um tempo médio, que pode ver na secção de serviços. O prazo varia sempre consoante a dimensão da obra, o estado do espaço e os materiais escolhidos, e fica definido por escrito no orçamento."],
   ["Tratam da compra dos materiais?", "Sim. Podemos tratar de tudo ou trabalhar com materiais escolhidos por si. Ajudamos a escolher para garantir qualidade e o melhor preço."],
-  ["Que microcimento usam?", "Trabalhamos com o microcimento Koncreto da Richimi, fabricado em Portugal, em 132 cores de catálogo, com textura fina ou rústica e vernizes Ultra Matte ou acetinado."],
+  ["Que microcimento usam?", "Trabalhamos com um microcimento de fabrico português, em mais de 130 cores, com textura fina ou rústica e vernizes Ultra Matte ou acetinado."],
   ["O que é o showroom 3D?", "É um simulador no nosso site onde pode escolher cores, acabamentos e luz, e ver cada etapa da obra em 3D antes de começarmos."]
 ];
 
@@ -231,7 +233,7 @@ for (const s of SERV) {
 }
 
 /* ---------- planos de manutenção (senhorios, empresas, hotéis) ---------- */
-{
+if (PUBLICAR_MANUTENCAO) {
   const rel = "", urlP = `${URL}/manutencao.html`;
   const svgCheck = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg>';
   const FAQ_M = [
@@ -420,7 +422,7 @@ ${DISPONIVEL ? `<section id="proposta">
 }
 
 /* ---------- sitemap e robots ---------- */
-const urls = [["/", "1.0"], ["/showroom.html", "0.8"], ["/manutencao.html", "0.9"], ...SERV.map(s => [`/servicos/${s.id}.html`, "0.9"])];
+const urls = [["/", "1.0"], ["/showroom.html", "0.8"], ...(PUBLICAR_MANUTENCAO ? [["/manutencao.html", "0.9"]] : []), ...SERV.map(s => [`/servicos/${s.id}.html`, "0.9"])];
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `<url><loc>${URL}${u}</loc><lastmod>${HOJE}</lastmod><priority>${p}</priority></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /ferramentas/\nSitemap: ${URL}/sitemap.xml\n`);
 console.log("gerado:", 3 + SERV.length, "páginas");
